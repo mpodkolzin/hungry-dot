@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-dark-border;
+  }
+  
+  body {
+    @apply bg-dark-bg text-gray-100;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  }
+  /* Add this to ensure full width */
+  #root {
+    width: 100%;
+    min-height: 100vh;
+  }
+  
+  html, body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+}
+@layer components {
+    /* Synthwave Button Styles */
+    .btn-primary {
+      @apply bg-transparent border border-neon-pink text-neon-pink font-medium px-3 py-1 text-sm transition-all duration-200 hover:bg-neon-pink hover:text-dark-bg hover:shadow-neon-pink;
+    }
+    
+    .btn-secondary {
+      @apply bg-transparent border border-neon-cyan text-neon-cyan font-medium px-3 py-1 text-sm transition-all duration-200 hover:bg-neon-cyan hover:text-dark-bg hover:shadow-neon-cyan;
+    }
+    
+    .btn-outline {
+      @apply bg-transparent border border-grid-bright text-gray-300 font-medium px-3 py-1 text-sm transition-all duration-200 hover:bg-grid-bright hover:text-white hover:shadow-cyber;
+    }
+    
+    .btn-ghost {
+      @apply bg-transparent text-gray-400 font-medium px-3 py-1 text-sm transition-all duration-200 hover:text-neon-cyan hover:bg-dark-surface;
+    }
+    
+    .btn-danger {
+      @apply bg-transparent border border-red-500 text-red-400 font-medium px-3 py-1 text-sm transition-all duration-200 hover:bg-red-500 hover:text-white hover:shadow-neon-pink;
+    }
+    
+    /* Input Styles */
+    .input-field {
+      @apply w-full px-3 py-2 bg-dark-surface border border-grid-line text-gray-100 placeholder-gray-500 transition-all duration-200 focus:outline-none focus:border-neon-cyan focus:shadow-neon-cyan;
+    }
+    
+    /* Card Styles */
+    .card {
+      @apply bg-dark-card border border-dark-border p-6 shadow-cyber;
+    }
+    
+    .card-neon {
+      @apply bg-dark-card border border-neon-purple p-6 shadow-neon-purple;
+    }
+    
+    /* Sidebar Styles */
+    .sidebar-item {
+      @apply w-full flex items-center space-x-3 px-3 py-2 text-left transition-all duration-200 text-sm font-medium;
+    }
+    
+    .sidebar-item-active {
+      @apply bg-dark-surface text-neon-cyan border-l-2 border-neon-cyan shadow-neon-cyan;
+    }
+    
+    .sidebar-item-inactive {
+      @apply text-gray-400 hover:text-neon-cyan hover:bg-dark-surface;
+    }
+    
+    /* Text Styles */
+    .text-neon {
+      @apply text-transparent bg-clip-text bg-neon-gradient animate-neon-pulse;
+    }
+    
+    .text-cyber {
+      @apply font-cyber tracking-wider text-neon-cyan;
+    }
+    
+    /* Background Patterns */
+    .bg-cyber-grid {
+      background-image: 
+        linear-gradient(rgba(1, 185, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(1, 185, 255, 0.02) 1px, transparent 1px);
+      background-size: 100px 100px;
+    }
+    
+    /* Loading Spinner */
+    .spinner-neon {
+      border-color: transparent;
+      border-top-color: #01b9ff;
+      border-right-color: #ff2a6d;
+      animation: spin 1s linear infinite;
+    }
+  }
+  
+  @layer utilities {
+    .text-balance {
+      text-wrap: balance;
+    }
+
+      /* Force sharp corners on all buttons */
+    button, .btn-primary, .btn-secondary, .btn-outline, .btn-ghost, .btn-danger {
+        border-radius: 0 !important;
+    }
+    
+    /* Glitch effect */
+    .glitch {
+      position: relative;
+      animation: cyber-flicker 0.15s infinite linear alternate;
+    }
+    
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    
+    .glitch::before {
+      animation: glitch-1 0.5s infinite;
+      color: #ff2a6d;
+      z-index: -1;
+    }
+    
+    .glitch::after {
+      animation: glitch-2 0.5s infinite;
+      color: #01b9ff;
+      z-index: -2;
+    }
+  }
